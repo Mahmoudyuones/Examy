@@ -13,6 +13,6 @@ class RemoteLoginDataSourceImpl implements RemoteLoginDataSource {
 
   @override
   Future<BaseResponse<LoginResponseModel>> login(LoginRequestModel body) {
-    return safeApiCall<LoginResponseModel>(() => _loginApiClient.login(body));
+    return safeCallApi<LoginResponseModel>(() => _loginApiClient.login(body));
   }
 }
