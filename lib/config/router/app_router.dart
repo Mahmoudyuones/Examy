@@ -4,12 +4,13 @@ import 'package:examy_app/features/auth/forget_password/presentation/cubit/forge
 import 'package:examy_app/features/auth/forget_password/presentation/screens/forget_password_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_code_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_password_screen.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_questions_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: AppRoutes.forgetPassword,
+  initialLocation: AppRoutes.examQuestions,
   debugLogDiagnostics: true,
   routes: [
     // GoRoute(
@@ -42,6 +43,11 @@ final GoRouter appRouter = GoRouter(
       name: 'resetPassword',
       builder: (context, state) =>
           ResetPasswordScreen(email: state.extra as String),
+    ),
+    GoRoute(
+      path: AppRoutes.examQuestions,
+      name: 'examQuestions',
+      builder: (context, state) => const ExamQuestionsScreen(),
     ),
   ],
   errorBuilder: (context, state) =>

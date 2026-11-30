@@ -5,4 +5,6 @@ abstract class AppEndpoints {
   static const String resetPasswordEndpoint = '/api/v1/auth/resetPassword';
   static const String genericErrorMsg =
       'Something went wrong. Please try again later.';
+  static const String examQuestionsEndpoint =
+      'https://exam.elevateegy.com/api/v1/questions';
 }
