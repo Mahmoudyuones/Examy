@@ -11,6 +11,9 @@ abstract class ExamQuestionsState with _$ExamQuestionsState {
     @Default(BaseState<List<QuestionEntity>>())
     BaseState<List<QuestionEntity>> questionsState,
     @Default(0) int currentIndex,
+    @Default({}) Map<String, Set<String>> answers,
+    @Default(0) int reamaningTime,
+    @Default(false) bool isSubmitting,
   }) = _ExamQuestionsState;
 
   List<QuestionEntity> get questions => questionsState.data ?? [];

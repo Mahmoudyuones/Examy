@@ -22,9 +22,3 @@ class TokenService {
 
   Future<void> deleteToken() => _storage.delete(key: _tokenKey);
 }
-
-@module
-abstract class StorageModule {
-  @singleton
-  FlutterSecureStorage get secureStorage => const FlutterSecureStorage();
-}

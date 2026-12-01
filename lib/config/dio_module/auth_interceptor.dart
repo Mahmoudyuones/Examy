@@ -3,7 +3,8 @@ import 'package:injectable/injectable.dart';
 
 @singleton
 class AuthInterceptor extends Interceptor {
-  String? _accessToken;
+  String? _accessToken =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDJkN2UyMjQ4OGZlNjhjZTlkMWYxNyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk1ODc1NzkwfQ.F2ZG1E2ErNl1eItK3xg2wxbT07pkbIT6qv0hyyJUp9M";
 
   void setToken(String token) => _accessToken = token;
 
@@ -11,8 +12,9 @@ class AuthInterceptor extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    if (_accessToken != null && _accessToken!.isNotEmpty) {
-      options.headers['Authorization'] = 'Bearer $_accessToken';
+    final token = _accessToken;
+    if (token != null && token.isNotEmpty) {
+      options.headers['token'] = token;
     }
     handler.next(options);
   }
@@ -22,4 +24,3 @@ class AuthInterceptor extends Interceptor {
     handler.next(err);
   }
 }
-

@@ -33,4 +33,21 @@ class AppStrings {
   static const String codeSent = 'Code sent';
   static const String resendCode = 'Resend code';
   static const String verifyCode = 'Verify code';
+  static const String back = 'Back';
+  static const String next = 'Next';
+  static const String selectAnswer = 'Select answer';
+  static const String question = 'Question';
+  static const String selectTheCorrectlyPunctuatedSentence =
+      'Select the correctly punctuated sentence.';
+  static const String answer1 = 'Answer 1';
+  static const String answer2 = 'Answer 2';
+  static const String answer3 = 'Answer 3';
+  static const String answer4 = 'Answer 4';
+  static const String exam = 'Exam';
+  static const String examQuestions = 'Exam Questions';
+  static const String examDuration = 'Exam Duration';
+  static const String examQuestionsCount = 'Exam Questions Count';
+  static const String examQuestionsCountText = 'Questions';
+  static const String examDurationText = 'Minutes';
+  static const String submit = 'Submit';
 }

@@ -63,12 +63,13 @@ import '../../features/exam/exam_questions/domain/repo/exam_questions_repo.dart'
     as _i409;
 import '../../features/exam/exam_questions/domain/usecase/exam_questions_usecase.dart'
     as _i475;
-import '../../features/exam/exam_questions/presentation/cubit/exam_questions_cubit.dart'
-    as _i1018;
+import '../../features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart'
+    as _i334;
 import '../dio_module/auth_interceptor.dart' as _i815;
 import '../dio_module/dio_module.dart' as _i773;
 import '../dio_module/logger_interceptor.dart' as _i754;
 import '../services/session_manager.dart' as _i118;
+import '../services/storage_module.dart' as _i112;
 import '../services/token_service.dart' as _i227;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -170,13 +171,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i475.ExamQuestionsUsecase>(
       () => _i475.ExamQuestionsUsecase(gh<_i409.ExamQuestionsRepo>()),
     );
-    gh.factory<_i1018.ExamQuestionsCubit>(
-      () => _i1018.ExamQuestionsCubit(gh<_i475.ExamQuestionsUsecase>()),
+    gh.factory<_i334.ExamQuestionsViewModel>(
+      () => _i334.ExamQuestionsViewModel(gh<_i475.ExamQuestionsUsecase>()),
     );
     return this;
   }
 }
 
-class _$StorageModule extends _i227.StorageModule {}
+class _$StorageModule extends _i112.StorageModule {}
 
 class _$DioModule extends _i773.DioModule {}
