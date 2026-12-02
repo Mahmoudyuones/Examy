@@ -53,16 +53,22 @@ import '../../features/auth/login/domain/repository/login_repository.dart'
 import '../../features/auth/login/domain/usecases/login_use_case.dart' as _i316;
 import '../../features/exam/exam_questions/api/api_client/exam_questions_api_client.dart'
     as _i891;
+import '../../features/exam/exam_questions/api/data_source/check_answers_remote_data_source_impl.dart'
+    as _i261;
 import '../../features/exam/exam_questions/api/data_source/exam_questions_remote_data_source_impl.dart'
     as _i14;
+import '../../features/exam/exam_questions/data/data_source/check_answers_remote_data_source.dart'
+    as _i475;
 import '../../features/exam/exam_questions/data/data_source/exam_questions_remote_data_source.dart'
     as _i309;
 import '../../features/exam/exam_questions/data/repo/exam_questions_repo_impl.dart'
     as _i557;
 import '../../features/exam/exam_questions/domain/repo/exam_questions_repo.dart'
     as _i409;
+import '../../features/exam/exam_questions/domain/usecase/check_answers_usecase.dart'
+    as _i533;
 import '../../features/exam/exam_questions/domain/usecase/exam_questions_usecase.dart'
-    as _i475;
+    as _i476;
 import '../../features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart'
     as _i334;
 import '../dio_module/auth_interceptor.dart' as _i815;
@@ -107,6 +113,11 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i891.ExamQuestionsApiClient(gh<_i361.Dio>()),
     );
     gh.factory<_i32.LoginApiClient>(() => _i32.LoginApiClient(gh<_i361.Dio>()));
+    gh.lazySingleton<_i475.CheckAnswersRemoteDataSource>(
+      () => _i261.CheckAnswersRemoteDataSourceImpl(
+        examQuestionsApiClient: gh<_i891.ExamQuestionsApiClient>(),
+      ),
+    );
     gh.lazySingleton<_i951.ForgetPasswordRemoteDataSource>(
       () => _i159.ForgetPasswordRemoteDataSourceImpl(
         forgetPasswordClient: gh<_i559.ForgetPasswordClient>(),
@@ -154,25 +165,32 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i930.ForgetPasswordUsecase>(),
       ),
     );
+    gh.factory<_i316.LoginUseCase>(
+      () => _i316.LoginUseCase(gh<_i354.LoginRepository>()),
+    );
     gh.lazySingleton<_i409.ExamQuestionsRepo>(
       () => _i557.ExamQuestionsRepoImpl(
         examQuestionsRemoteDataSource:
             gh<_i309.ExamQuestionsRemoteDataSource>(),
+        checkAnswersRemoteDataSource: gh<_i475.CheckAnswersRemoteDataSource>(),
       ),
-    );
-    gh.factory<_i316.LoginUseCase>(
-      () => _i316.LoginUseCase(gh<_i354.LoginRepository>()),
     );
     gh.factory<_i902.ForgetPasswordViewModel>(
       () => _i902.ForgetPasswordViewModel(
         forgetPasswordUsecase: gh<_i930.ForgetPasswordUsecase>(),
       ),
     );
-    gh.lazySingleton<_i475.ExamQuestionsUsecase>(
-      () => _i475.ExamQuestionsUsecase(gh<_i409.ExamQuestionsRepo>()),
+    gh.factory<_i533.CheckAnswersUsecase>(
+      () => _i533.CheckAnswersUsecase(gh<_i409.ExamQuestionsRepo>()),
+    );
+    gh.factory<_i476.ExamQuestionsUsecase>(
+      () => _i476.ExamQuestionsUsecase(gh<_i409.ExamQuestionsRepo>()),
     );
     gh.factory<_i334.ExamQuestionsViewModel>(
-      () => _i334.ExamQuestionsViewModel(gh<_i475.ExamQuestionsUsecase>()),
+      () => _i334.ExamQuestionsViewModel(
+        gh<_i476.ExamQuestionsUsecase>(),
+        gh<_i533.CheckAnswersUsecase>(),
+      ),
     );
     return this;
   }

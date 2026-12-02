@@ -47,10 +47,12 @@ class ExamQuestionsScreen extends StatelessWidget {
                   selector: (state) {
                     return state.reamaningTime;
                   },
-                  builder: (context, seconds) {
-                    final color = seconds <= 60 ? Colors.red : Colors.green;
+                  builder: (context, reamaningTime) {
+                    final color = reamaningTime <= 60
+                        ? Colors.red
+                        : Colors.green;
                     return Text(
-                      formatTime(seconds),
+                      formatTime(reamaningTime),
                       style: textTheme.bodyLarge?.copyWith(color: color),
                     );
                   },
@@ -111,7 +113,10 @@ class ExamQuestionsScreen extends StatelessWidget {
                     isLast: state.currentIndex == state.questions.length - 1,
                     canGoNext: selectedKeys.isNotEmpty,
                     onPrevious: () => cubit.previousQuestion(),
-                    onNext: () => cubit.nextQuestion(),
+                    onNext: () =>
+                        state.currentIndex == state.questions.length - 1
+                        ? cubit.submitExam()
+                        : cubit.nextQuestion(),
                   ),
                   Gap(16.h),
                 ],

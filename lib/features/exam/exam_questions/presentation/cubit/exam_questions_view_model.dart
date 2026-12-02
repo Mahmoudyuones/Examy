@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:examy_app/config/base_response/base_response.dart';
 import 'package:examy_app/config/base_state/base_state.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/entities/check_answers_request_entity.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_result_entity.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/question_entity.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/usecase/check_answers_usecase.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/usecase/exam_questions_usecase.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_state.dart';
 import 'package:injectable/injectable.dart';
@@ -11,8 +14,9 @@ import 'package:injectable/injectable.dart';
 @Injectable()
 class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {
   final ExamQuestionsUsecase examQuestionsUsecase;
+  final CheckAnswersUsecase checkAnswersUsecase;
 
-  ExamQuestionsViewModel(this.examQuestionsUsecase)
+  ExamQuestionsViewModel(this.examQuestionsUsecase, this.checkAnswersUsecase)
     : super(const ExamQuestionsState());
 
   Timer? _timer;
@@ -92,9 +96,38 @@ class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {
   }
 
   Future<void> submitExam() async {
-    // TODO: Implement exam submission logic
-    // This would typically send the answers to the server
-    // and calculate the score
+    if (state.resultState.isLoading) return;
+    _timer?.cancel();
+    emit(state.copyWith(resultState: BaseState(isLoading: true)));
+
+    final request = CheckAnswersRequestEntity(
+      answers: state.answers.entries
+          .where((entry) => entry.value.isNotEmpty)
+          .map(
+            (entry) => SubmittedAnswerEntity(
+              questionId: entry.key,
+              selectedAnswer: entry.value.first,
+            ),
+          )
+          .toList(),
+      time: _totalSeconds - state.reamaningTime,
+      totalQuestions: state.questions.length,
+    );
+    final response = await checkAnswersUsecase.checkAnswers(request);
+    switch (response) {
+      case SuccessBaseResponse<ExamResultEntity>():
+        emit(
+          state.copyWith(
+            resultState: BaseState(isLoading: false, data: response.data),
+          ),
+        );
+      case ErrorBaseResponse<ExamResultEntity>(:final errMessage):
+        emit(
+          state.copyWith(
+            resultState: BaseState(isLoading: false, errorMessage: errMessage),
+          ),
+        );
+    }
   }
 
   @override

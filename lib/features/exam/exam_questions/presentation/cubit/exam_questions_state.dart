@@ -1,4 +1,5 @@
 import 'package:examy_app/config/base_state/base_state.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_result_entity.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/question_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -14,6 +15,8 @@ abstract class ExamQuestionsState with _$ExamQuestionsState {
     @Default({}) Map<String, Set<String>> answers,
     @Default(0) int reamaningTime,
     @Default(false) bool isSubmitting,
+    @Default(BaseState<ExamResultEntity>())
+    BaseState<ExamResultEntity> resultState,
   }) = _ExamQuestionsState;
 
   List<QuestionEntity> get questions => questionsState.data ?? [];
