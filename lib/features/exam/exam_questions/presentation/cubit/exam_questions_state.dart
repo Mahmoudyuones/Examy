@@ -17,6 +17,8 @@ abstract class ExamQuestionsState with _$ExamQuestionsState {
     @Default(false) bool isSubmitting,
     @Default(BaseState<ExamResultEntity>())
     BaseState<ExamResultEntity> resultState,
+    @Default("") String examId,
+    @Default(0) int durationMinutes,
   }) = _ExamQuestionsState;
 
   List<QuestionEntity> get questions => questionsState.data ?? [];

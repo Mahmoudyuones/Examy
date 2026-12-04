@@ -25,7 +25,7 @@ abstract class CheckAnswersResponseDto with _$CheckAnswersResponseDto {
     final c = correct ?? 0;
     return ExamResultEntity(
       correct: c,
-      wrong: wrong ?? 0 - c,
+      wrong: totalQuestions - c,
       percentage: totalQuestions == 0 ? 0 : (c / totalQuestions * 100),
       wrongQuestions: wrongQuestions.map((q) => q.toDomain()).toList(),
       correctQuestions: correctQuestions.map((q) => q.toDomain()).toList(),

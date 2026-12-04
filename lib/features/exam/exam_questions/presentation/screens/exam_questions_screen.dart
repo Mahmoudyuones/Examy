@@ -1,4 +1,6 @@
+import 'package:examy_app/config/router/app_routes.dart';
 import 'package:examy_app/core/constants/ui_strings.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_score_args.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/question_entity.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_state.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart';
@@ -8,6 +10,7 @@ import 'package:examy_app/features/exam/exam_questions/presentation/widgets/ques
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ExamQuestionsScreen extends StatelessWidget {
@@ -18,23 +21,69 @@ class ExamQuestionsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final cubit = context.read<ExamQuestionsViewModel>();
-    return BlocListener<ExamQuestionsViewModel, ExamQuestionsState>(
-      listenWhen: (prev, curr) =>
-          prev.reamaningTime > 0 && curr.reamaningTime == 0,
-
-      listener: (context, state) {
-        showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (_) => ElevatedButton(
-            onPressed: () =>
-                context.read<ExamQuestionsViewModel>().submitExam(),
-            child: const Text('View score'),
+    void showTimeoutDialog(BuildContext context) {
+      final cubit = context.read<ExamQuestionsViewModel>();
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            title: const Text('Time out !!'),
+            actions: [
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.of(dialogContext).pop();
+                  cubit.submitExam();
+                },
+                child: const Text('View score'),
+              ),
+            ],
           ),
-        );
-      },
+        ),
+      );
+    }
+
+    final textTheme = Theme.of(context).textTheme;
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<ExamQuestionsViewModel, ExamQuestionsState>(
+          listenWhen: (prev, curr) =>
+              prev.reamaningTime > 0 && curr.reamaningTime == 0,
+
+          listener: (context, state) {
+            showTimeoutDialog(context);
+          },
+        ),
+        BlocListener<ExamQuestionsViewModel, ExamQuestionsState>(
+          listenWhen: (prev, curr) => prev.resultState != curr.resultState,
+
+          listener: (context, state) {
+            final result = state.resultState;
+            if (result.data != null) {
+              context.pushReplacement(
+                AppRoutes.examScore,
+                extra: ExamScoreArgs(
+                  result: result.data!,
+                  examId: state.examId,
+                  durationMinutes: state.durationMinutes,
+                ),
+              );
+            } else if (result.errorMessage != null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(result.errorMessage!),
+                  action: SnackBarAction(
+                    label: 'Retry',
+                    onPressed: cubit.submitExam,
+                  ),
+                ),
+              );
+            }
+          },
+        ),
+      ],
       child: Scaffold(
         appBar: AppBar(
           title: Text(AppStrings.exam, style: textTheme.titleLarge),

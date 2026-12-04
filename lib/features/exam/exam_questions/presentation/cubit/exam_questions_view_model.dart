@@ -77,6 +77,7 @@ class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {
 
   Future<void> startExam(String examId, int durationMinutes) async {
     _totalSeconds = durationMinutes * 60;
+    emit(state.copyWith(examId: examId, durationMinutes: durationMinutes));
     await getQuestions(examId);
     if (isClosed || state.questionsState.errorMessage != null) return;
     _startTimer();
