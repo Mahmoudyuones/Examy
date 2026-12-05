@@ -1,15 +1,21 @@
 import 'package:examy_app/config/di/di.dart';
 import 'package:examy_app/config/router/app_routes.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/cubit/forget_password_cubit/forget_password_view_model.dart';
+import 'package:examy_app/features/auth/forget_password/presentation/cubit/reset_code_cubit/reset_code_view_model.dart';
+import 'package:examy_app/features/auth/forget_password/presentation/cubit/reset_password_cubit/reset_password_view_model.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/forget_password_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_code_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_password_screen.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_score_args.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_questions_screen.dart';
+import 'package:examy_app/features/exam/exam_questions/presentation/screens/exam_score_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: AppRoutes.forgetPassword,
+  initialLocation: '${AppRoutes.examQuestions}/69d980147c82914570305df7',
   debugLogDiagnostics: true,
   routes: [
     // GoRoute(
@@ -34,14 +40,48 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.emailVerification,
       name: 'emailVerification',
-      builder: (context, state) =>
-          ResetCodeScreen(email: state.extra as String),
+      builder: (context, state) {
+        final email = state.pathParameters['email']!;
+        return BlocProvider(
+          create: (context) => getIt<ResetCodeViewModel>(),
+          child: ResetCodeScreen(email: email),
+        );
+      },
     ),
     GoRoute(
       path: AppRoutes.resetPassword,
       name: 'resetPassword',
-      builder: (context, state) =>
-          ResetPasswordScreen(email: state.extra as String),
+      builder: (context, state) {
+        final email = state.pathParameters['email']!;
+        return BlocProvider(
+          create: (context) => getIt<ResetPasswordViewModel>(),
+          child: ResetPasswordScreen(email: email),
+        );
+      },
+    ),
+    GoRoute(
+      path: '${AppRoutes.examQuestions}/:examId',
+      name: 'examQuestions',
+      builder: (context, state) {
+        final examId = state.pathParameters['examId']!;
+        final duration = state.extra as int? ?? 20;
+        return BlocProvider(
+          create: (context) =>
+              getIt<ExamQuestionsViewModel>()..startExam(examId, duration),
+          child: const ExamQuestionsScreen(),
+        );
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.examScore,
+      name: 'examScore',
+      builder: (context, state) {
+        final args = state.extra as ExamScoreArgs?;
+        if (args == null) {
+          return const Scaffold(body: Center(child: Text('No result to show')));
+        }
+        return ExamScoreScreen(args: args);
+      },
     ),
   ],
   errorBuilder: (context, state) =>
