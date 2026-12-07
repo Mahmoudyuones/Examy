@@ -2,11 +2,11 @@ import 'package:examy_app/config/base_response/base_response.dart';
 import 'package:examy_app/features/auth/login/data/datasources/local/local_login_data_source.dart';
 import 'package:examy_app/features/auth/login/data/datasources/remote/remote_login_data_source.dart';
 import 'package:examy_app/features/auth/login/data/mappers/login_request_mapper.dart';
-import 'package:examy_app/features/auth/login/domain/entities/login_request_entity.dart';
+import 'package:examy_app/features/auth/login/domain/entities/login_params.dart';
 import 'package:examy_app/features/auth/login/domain/repository/login_repository.dart';
 import 'package:injectable/injectable.dart';
 
-@Singleton(as: LoginRepository)
+@Injectable(as: LoginRepository)
 class LoginRepositoryImpl implements LoginRepository {
   final RemoteLoginDataSource remoteDataSource;
   final LocalLoginDataSource localDataSource;
@@ -16,7 +16,7 @@ class LoginRepositoryImpl implements LoginRepository {
     required this.localDataSource,
   });
   @override
-  Future<BaseResponse<void>> login(LoginRequestEntity request) async {
+  Future<BaseResponse<void>> login(LoginParams request) async {
     final remoteResponse = await remoteDataSource.login(request.toModel());
 
     switch (remoteResponse) {

@@ -64,7 +64,7 @@ final GoRouter appRouter = GoRouter(
       name: 'examQuestions',
       builder: (context, state) {
         final examId = state.pathParameters['examId']!;
-        final duration = state.extra as int? ?? 20;
+        final duration = state.extra as int? ?? 1;
         return BlocProvider(
           create: (context) =>
               getIt<ExamQuestionsViewModel>()..startExam(examId, duration),

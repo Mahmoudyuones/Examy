@@ -148,7 +148,7 @@ extension GetItInjectableX on _i174.GetIt {
         resetPasswordUsecase: gh<_i383.ResetPasswordUsecase>(),
       ),
     );
-    gh.singleton<_i354.LoginRepository>(
+    gh.factory<_i354.LoginRepository>(
       () => _i206.LoginRepositoryImpl(
         remoteDataSource: gh<_i842.RemoteLoginDataSource>(),
         localDataSource: gh<_i326.LocalLoginDataSource>(),

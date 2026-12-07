@@ -1,8 +1,8 @@
-class LoginRequestEntity {
+class LoginParams {
   final String email;
   final String password;
   final bool isRememberMe;
-  LoginRequestEntity({
+  LoginParams({
     required this.email,
     required this.password,
     this.isRememberMe = false,
