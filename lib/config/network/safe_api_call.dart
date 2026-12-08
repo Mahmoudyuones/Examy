@@ -5,6 +5,6 @@ Future<BaseResponse<T>> safeCallApi<T>(Future<T> Function() apiCall) async {
     final result = await apiCall();
     return SuccessBaseResponse(data: result);
   } catch (e) {
-    return ErrorBaseResponse.fromErrorMsg(e.toString());
+    return ErrorBaseResponse(errorObj: e);
   }
 }
