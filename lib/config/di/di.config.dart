@@ -37,20 +37,6 @@ import '../../features/auth/forget_password/presentation/cubit/reset_code_cubit/
     as _i425;
 import '../../features/auth/forget_password/presentation/cubit/reset_password_cubit/reset_password_view_model.dart'
     as _i619;
-import '../../features/auth/login/api/api_client/login_api_client.dart' as _i32;
-import '../../features/auth/login/api/data_sources/local/local_login_data_source_impl.dart'
-    as _i654;
-import '../../features/auth/login/api/data_sources/remote/remote_login_data_source_impl.dart'
-    as _i793;
-import '../../features/auth/login/data/datasources/local/local_login_data_source.dart'
-    as _i326;
-import '../../features/auth/login/data/datasources/remote/remote_login_data_source.dart'
-    as _i842;
-import '../../features/auth/login/data/repository/login_repository_impl.dart'
-    as _i206;
-import '../../features/auth/login/domain/repository/login_repository.dart'
-    as _i354;
-import '../../features/auth/login/domain/usecases/login_use_case.dart' as _i316;
 import '../../features/exam/exam_questions/api/api_client/exam_questions_api_client.dart'
     as _i891;
 import '../../features/exam/exam_questions/api/data_source/check_answers_remote_data_source_impl.dart'
@@ -97,9 +83,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i227.TokenService>(
       () => _i227.TokenService(gh<_i558.FlutterSecureStorage>()),
     );
-    gh.singleton<_i326.LocalLoginDataSource>(
-      () => _i654.LocalLoginDataSourceImpl(gh<_i227.TokenService>()),
-    );
     gh.singleton<_i361.Dio>(
       () => dioModule.dio(
         gh<_i815.AuthInterceptor>(),
@@ -112,7 +95,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i891.ExamQuestionsApiClient>(
       () => _i891.ExamQuestionsApiClient(gh<_i361.Dio>()),
     );
-    gh.factory<_i32.LoginApiClient>(() => _i32.LoginApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i475.CheckAnswersRemoteDataSource>(
       () => _i261.CheckAnswersRemoteDataSourceImpl(
         examQuestionsApiClient: gh<_i891.ExamQuestionsApiClient>(),
@@ -127,9 +109,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i610.ForgetPasswordRepoImpl(
         remoteDataSource: gh<_i951.ForgetPasswordRemoteDataSource>(),
       ),
-    );
-    gh.factory<_i842.RemoteLoginDataSource>(
-      () => _i793.RemoteLoginDataSourceImpl(gh<_i32.LoginApiClient>()),
     );
     gh.factory<_i383.ResetPasswordUsecase>(
       () => _i383.ResetPasswordUsecase(gh<_i484.ForgetPasswordRepo>()),
@@ -148,12 +127,6 @@ extension GetItInjectableX on _i174.GetIt {
         resetPasswordUsecase: gh<_i383.ResetPasswordUsecase>(),
       ),
     );
-    gh.factory<_i354.LoginRepository>(
-      () => _i206.LoginRepositoryImpl(
-        remoteDataSource: gh<_i842.RemoteLoginDataSource>(),
-        localDataSource: gh<_i326.LocalLoginDataSource>(),
-      ),
-    );
     gh.factory<_i930.ForgetPasswordUsecase>(
       () => _i930.ForgetPasswordUsecase(
         forgetPasswordRepo: gh<_i484.ForgetPasswordRepo>(),
@@ -164,9 +137,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i467.ResetCodeUsecase>(),
         gh<_i930.ForgetPasswordUsecase>(),
       ),
-    );
-    gh.factory<_i316.LoginUseCase>(
-      () => _i316.LoginUseCase(gh<_i354.LoginRepository>()),
     );
     gh.lazySingleton<_i409.ExamQuestionsRepo>(
       () => _i557.ExamQuestionsRepoImpl(
