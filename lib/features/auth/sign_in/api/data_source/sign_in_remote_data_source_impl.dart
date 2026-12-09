@@ -6,7 +6,7 @@ import 'package:examy_app/features/auth/sign_in/data/data_source/sign_in_remote_
 import 'package:examy_app/features/auth/sign_in/data/models/sign_in_request.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton(as: SignInRemoteDataSource)
+@Injectable(as: SignInRemoteDataSource)
 class SignInRemoteDataSourceImpl implements SignInRemoteDataSource {
   final SignInApiClient _signInApiClient;
 

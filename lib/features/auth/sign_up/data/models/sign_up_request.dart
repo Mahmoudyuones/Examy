@@ -1,20 +1,31 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+class SignUpRequest {
+  const SignUpRequest({
+    required this.username,
+    required this.firstName,
+    required this.lastName,
+    required this.email,
+    required this.password,
+    required this.rePassword,
+    required this.phone,
+  });
 
-part 'sign_up_request.freezed.dart';
-part 'sign_up_request.g.dart';
+  final String username;
+  final String firstName;
+  final String lastName;
+  final String email;
+  final String password;
+  final String rePassword;
+  final String phone;
 
-@freezed
-abstract class SignUpRequest with _$SignUpRequest {
-  const factory SignUpRequest({
-    required String username,
-    required String firstName,
-    required String lastName,
-    required String email,
-    required String password,
-    required String rePassword,
-    required String phone,
-  }) = _SignUpRequest;
-
-  factory SignUpRequest.fromJson(Map<String, dynamic> json) =>
-      _$SignUpRequestFromJson(json);
+  Map<String, dynamic> toJson() {
+    return {
+      'username': username,
+      'firstName': firstName,
+      'lastName': lastName,
+      'email': email,
+      'password': password,
+      'rePassword': rePassword,
+      'phone': phone,
+    };
+  }
 }

@@ -9,7 +9,7 @@ import 'package:examy_app/features/auth/sign_in/domain/entities/sign_in_entity.d
 import 'package:examy_app/features/auth/sign_in/domain/repo/sign_in_repo.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton(as: SignInRepo)
+@Injectable(as: SignInRepo)
 class SignInRepoImpl implements SignInRepo {
   final SignInRemoteDataSource _remoteDataSource;
   final TokenService _tokenService;
@@ -23,10 +23,7 @@ class SignInRepoImpl implements SignInRepo {
 
   @override
   Future<BaseResponse<AuthUserEntity>> signIn(SignInEntity entity) async {
-    final body = SignInRequest(
-      email: entity.email,
-      password: entity.password,
-    );
+    final body = SignInRequest(email: entity.email, password: entity.password);
 
     final response = await _remoteDataSource.signIn(body);
 

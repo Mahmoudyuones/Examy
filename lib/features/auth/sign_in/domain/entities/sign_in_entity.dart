@@ -1,12 +1,16 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:equatable/equatable.dart';
 
-part 'sign_in_entity.freezed.dart';
+class SignInEntity extends Equatable {
+  const SignInEntity({
+    required this.email,
+    required this.password,
+    required this.rememberMe,
+  });
 
-@freezed
-abstract class SignInEntity with _$SignInEntity {
-  const factory SignInEntity({
-    required String email,
-    required String password,
-    required bool rememberMe,
-  }) = _SignInEntity;
+  final String email;
+  final String password;
+  final bool rememberMe;
+
+  @override
+  List<Object?> get props => [email, password, rememberMe];
 }

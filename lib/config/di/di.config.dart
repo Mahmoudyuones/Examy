@@ -96,13 +96,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i559.ForgetPasswordClient>(
       () => _i559.ForgetPasswordClient(gh<_i361.Dio>()),
     );
-    gh.lazySingleton<_i37.SignInApiClient>(
+    gh.factory<_i37.SignInApiClient>(
       () => _i37.SignInApiClient(gh<_i361.Dio>()),
     );
-    gh.lazySingleton<_i429.SignUpApiClient>(
+    gh.factory<_i429.SignUpApiClient>(
       () => _i429.SignUpApiClient(gh<_i361.Dio>()),
     );
-    gh.lazySingleton<_i28.SignUpRemoteDataSource>(
+    gh.factory<_i28.SignUpRemoteDataSource>(
       () => _i766.SignUpRemoteDataSourceImpl(
         signUpApiClient: gh<_i429.SignUpApiClient>(),
       ),
@@ -120,19 +120,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i383.ResetPasswordUsecase>(
       () => _i383.ResetPasswordUsecase(gh<_i484.ForgetPasswordRepo>()),
     );
-    gh.lazySingleton<_i820.SignInRemoteDataSource>(
+    gh.factory<_i820.SignInRemoteDataSource>(
       () => _i65.SignInRemoteDataSourceImpl(
         signInApiClient: gh<_i37.SignInApiClient>(),
       ),
     );
-    gh.lazySingleton<_i871.SignUpRepo>(
+    gh.factory<_i871.SignUpRepo>(
       () => _i150.SignUpRepoImpl(
         remoteDataSource: gh<_i28.SignUpRemoteDataSource>(),
         tokenService: gh<_i227.TokenService>(),
         authInterceptor: gh<_i815.AuthInterceptor>(),
       ),
     );
-    gh.lazySingleton<_i305.SignInRepo>(
+    gh.factory<_i305.SignInRepo>(
       () => _i218.SignInRepoImpl(
         remoteDataSource: gh<_i820.SignInRemoteDataSource>(),
         tokenService: gh<_i227.TokenService>(),

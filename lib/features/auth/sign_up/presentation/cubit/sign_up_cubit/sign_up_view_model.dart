@@ -1,6 +1,7 @@
 import 'package:examy_app/config/base_response/base_response.dart';
 import 'package:examy_app/config/base_state/base_state.dart';
 import 'package:examy_app/features/auth/domain/entities/auth_user_entity.dart';
+import 'package:examy_app/features/auth/sign_up/domain/entities/sign_up_entity.dart';
 import 'package:examy_app/features/auth/sign_up/domain/usecase/sign_up_usecase.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,26 +27,20 @@ class SignUpViewModel extends Cubit<SignUpState> {
         :final phoneNumber,
       ):
         _signUp(
-          username,
-          firstName,
-          lastName,
-          email,
-          password,
-          rePassword,
-          phoneNumber,
+          SignUpEntity(
+            username: username,
+            firstName: firstName,
+            lastName: lastName,
+            email: email,
+            password: password,
+            rePassword: rePassword,
+            phoneNumber: phoneNumber,
+          ),
         );
     }
   }
 
-  Future<void> _signUp(
-    String username,
-    String firstName,
-    String lastName,
-    String email,
-    String password,
-    String rePassword,
-    String phoneNumber,
-  ) async {
+  Future<void> _signUp(SignUpEntity signUpEntity) async {
     emit(
       state.copyWith(
         signUpState: const BaseState<AuthUserEntity>(isLoading: true),
@@ -53,13 +48,13 @@ class SignUpViewModel extends Cubit<SignUpState> {
     );
 
     final response = await _signUpUsecase.signUp(
-      username: username,
-      firstName: firstName,
-      lastName: lastName,
-      email: email,
-      password: password,
-      rePassword: rePassword,
-      phoneNumber: phoneNumber,
+      username: signUpEntity.username,
+      firstName: signUpEntity.firstName,
+      lastName: signUpEntity.lastName,
+      email: signUpEntity.email,
+      password: signUpEntity.password,
+      rePassword: signUpEntity.rePassword,
+      phoneNumber: signUpEntity.phoneNumber,
     );
 
     switch (response) {

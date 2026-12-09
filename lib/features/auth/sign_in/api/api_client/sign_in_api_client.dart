@@ -7,7 +7,7 @@ import 'package:retrofit/retrofit.dart';
 
 part 'sign_in_api_client.g.dart';
 
-@lazySingleton
+@Injectable()
 @RestApi()
 abstract class SignInApiClient {
   @factoryMethod

@@ -9,7 +9,7 @@ import 'package:examy_app/features/auth/sign_up/domain/entities/sign_up_entity.d
 import 'package:examy_app/features/auth/sign_up/domain/repo/sign_up_repo.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton(as: SignUpRepo)
+@Injectable(as: SignUpRepo)
 class SignUpRepoImpl implements SignUpRepo {
   final SignUpRemoteDataSource _remoteDataSource;
   final TokenService _tokenService;
