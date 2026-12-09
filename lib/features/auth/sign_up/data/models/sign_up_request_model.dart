@@ -1,5 +1,5 @@
-class SignUpRequest {
-  const SignUpRequest({
+class SignUpRequestModel {
+  const SignUpRequestModel({
     required this.username,
     required this.firstName,
     required this.lastName,

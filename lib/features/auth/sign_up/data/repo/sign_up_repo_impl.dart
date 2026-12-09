@@ -4,8 +4,8 @@ import 'package:examy_app/config/services/token_service.dart';
 import 'package:examy_app/core/constants/app_endpoints.dart';
 import 'package:examy_app/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:examy_app/features/auth/sign_up/data/data_source/sign_up_remote_data_source.dart';
-import 'package:examy_app/features/auth/sign_up/data/models/sign_up_request.dart';
-import 'package:examy_app/features/auth/sign_up/domain/entities/sign_up_entity.dart';
+import 'package:examy_app/features/auth/sign_up/data/models/sign_up_request_model.dart';
+import 'package:examy_app/features/auth/sign_up/domain/entities/sign_up_entity_request.dart';
 import 'package:examy_app/features/auth/sign_up/domain/repo/sign_up_repo.dart';
 import 'package:injectable/injectable.dart';
 
@@ -22,8 +22,10 @@ class SignUpRepoImpl implements SignUpRepo {
   });
 
   @override
-  Future<BaseResponse<AuthUserEntity>> signUp(SignUpEntity entity) async {
-    final body = SignUpRequest(
+  Future<BaseResponse<AuthUserEntity>> signUp(
+    SignUpEntityRequest entity,
+  ) async {
+    final body = SignUpRequestModel(
       username: entity.username,
       firstName: entity.firstName,
       lastName: entity.lastName,
@@ -45,9 +47,6 @@ class SignUpRepoImpl implements SignUpRepo {
 
         _authInterceptor.setToken(token);
 
-        // A new account starts a session, so the token is kept for the next
-        // app launch. A storage failure must not turn a successful sign-up
-        // into an error: the token is already active in memory.
         await _tokenService.saveToken(token);
 
         return SuccessBaseResponse(data: user.toEntity());

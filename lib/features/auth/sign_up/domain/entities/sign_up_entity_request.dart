@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-class SignUpEntity extends Equatable {
-  const SignUpEntity({
+class SignUpEntityRequest extends Equatable {
+  const SignUpEntityRequest({
     required this.username,
     required this.firstName,
     required this.lastName,

@@ -1,7 +1,7 @@
 import 'package:examy_app/config/base_response/base_response.dart';
 import 'package:examy_app/config/base_state/base_state.dart';
 import 'package:examy_app/features/auth/domain/entities/auth_user_entity.dart';
-import 'package:examy_app/features/auth/sign_up/domain/entities/sign_up_entity.dart';
+import 'package:examy_app/features/auth/sign_up/domain/entities/sign_up_entity_request.dart';
 import 'package:examy_app/features/auth/sign_up/domain/usecase/sign_up_usecase.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,7 +27,7 @@ class SignUpViewModel extends Cubit<SignUpState> {
         :final phoneNumber,
       ):
         _signUp(
-          SignUpEntity(
+          SignUpEntityRequest(
             username: username,
             firstName: firstName,
             lastName: lastName,
@@ -40,7 +40,7 @@ class SignUpViewModel extends Cubit<SignUpState> {
     }
   }
 
-  Future<void> _signUp(SignUpEntity signUpEntity) async {
+  Future<void> _signUp(SignUpEntityRequest signUpEntity) async {
     emit(
       state.copyWith(
         signUpState: const BaseState<AuthUserEntity>(isLoading: true),
