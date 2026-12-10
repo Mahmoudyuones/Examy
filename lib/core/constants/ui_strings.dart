@@ -33,4 +33,26 @@ class AppStrings {
   static const String codeSent = 'Code sent';
   static const String resendCode = 'Resend code';
   static const String verifyCode = 'Verify code';
+
+  // Sign in / Sign up
+  static const String login = 'Login';
+  static const String loginSubtitle =
+      'Please enter your email and password to continue';
+  static const String loginSuccess = 'Logged in successfully';
+  static const String signIn = 'Sign in';
+  static const String signUp = 'Sign up';
+  static const String signUpSubtitle =
+      'Please enter your details to create a new account';
+  static const String signUpSuccess = 'Account created successfully';
+  static const String username = 'Username';
+  static const String firstName = 'First name';
+  static const String lastName = 'Last name';
+  static const String phoneNumber = 'Phone number';
+  static const String enterYourUsername = 'Enter your username';
+  static const String enterYourFirstName = 'Enter your first name';
+  static const String enterYourLastName = 'Enter your last name';
+  static const String enterYourPhoneNumber = 'Enter your phone number';
+  static const String rememberMe = 'Remember me';
+  static const String dontHaveAccount = "Don't have an account?";
+  static const String alreadyHaveAccount = 'Already have an account?';
 }
