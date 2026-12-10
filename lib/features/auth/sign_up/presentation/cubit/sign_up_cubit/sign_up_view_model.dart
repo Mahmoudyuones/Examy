@@ -17,24 +17,16 @@ class SignUpViewModel extends Cubit<SignUpState> {
 
   void doEvent(SignUpEvent event) {
     switch (event) {
-      case SignUp(
-        :final username,
-        :final firstName,
-        :final lastName,
-        :final email,
-        :final password,
-        :final rePassword,
-        :final phoneNumber,
-      ):
+      case SignUp(:final signUpRequest):
         _signUp(
           SignUpEntityRequest(
-            username: username,
-            firstName: firstName,
-            lastName: lastName,
-            email: email,
-            password: password,
-            rePassword: rePassword,
-            phoneNumber: phoneNumber,
+            username: signUpRequest.username,
+            firstName: signUpRequest.firstName,
+            lastName: signUpRequest.lastName,
+            email: signUpRequest.email,
+            password: signUpRequest.password,
+            rePassword: signUpRequest.rePassword,
+            phoneNumber: signUpRequest.phoneNumber,
           ),
         );
     }

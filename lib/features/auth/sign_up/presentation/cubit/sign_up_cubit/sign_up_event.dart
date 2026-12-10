@@ -1,21 +1,9 @@
+import 'package:examy_app/features/auth/sign_up/domain/entities/sign_up_entity_request.dart';
+
 sealed class SignUpEvent {}
 
 class SignUp extends SignUpEvent {
-  final String username;
-  final String firstName;
-  final String lastName;
-  final String email;
-  final String password;
-  final String rePassword;
-  final String phoneNumber;
+  final SignUpEntityRequest signUpRequest;
 
-  SignUp({
-    required this.username,
-    required this.firstName,
-    required this.lastName,
-    required this.email,
-    required this.password,
-    required this.rePassword,
-    required this.phoneNumber,
-  });
+  SignUp({required this.signUpRequest});
 }

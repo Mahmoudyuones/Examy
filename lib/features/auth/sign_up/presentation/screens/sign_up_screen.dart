@@ -2,6 +2,7 @@ import 'package:examy_app/config/router/app_routes.dart';
 import 'package:examy_app/core/constants/ui_strings.dart';
 import 'package:examy_app/core/validators/app_validators.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/widgets/auth_header.dart';
+import 'package:examy_app/features/auth/sign_up/domain/entities/sign_up_entity_request.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_event.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_state.dart';
 import 'package:examy_app/features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_view_model.dart';
@@ -47,13 +48,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
     context.read<SignUpViewModel>().doEvent(
       SignUp(
-        username: _usernameController.text.trim(),
-        firstName: _firstNameController.text.trim(),
-        lastName: _lastNameController.text.trim(),
-        email: _emailController.text.trim(),
-        password: _passwordController.text,
-        rePassword: _confirmPasswordController.text,
-        phoneNumber: _phoneController.text.trim(),
+        signUpRequest: SignUpEntityRequest(
+          username: _usernameController.text.trim(),
+          firstName: _firstNameController.text.trim(),
+          lastName: _lastNameController.text.trim(),
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+          rePassword: _confirmPasswordController.text,
+          phoneNumber: _phoneController.text.trim(),
+        ),
       ),
     );
   }
@@ -174,9 +177,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     final s = state.signUpState;
                     if (s.data != null) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(AppStrings.signUpSuccess),
-                        ),
+                        const SnackBar(content: Text(AppStrings.signUpSuccess)),
                       );
                       // TODO: navigate to the home route once it lands in
                       // this branch.
