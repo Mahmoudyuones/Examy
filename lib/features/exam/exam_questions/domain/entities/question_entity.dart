@@ -1,3 +1,4 @@
+import 'package:examy_app/features/exam/exam_questions/domain/entities/answer_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'question_entity.freezed.dart';
@@ -12,10 +13,4 @@ abstract class QuestionEntity with _$QuestionEntity {
     required QuestionType type,
     required List<AnswerEntity> answers,
   }) = _QuestionEntity;
-}
-
-@freezed
-abstract class AnswerEntity with _$AnswerEntity {
-  const factory AnswerEntity({required String key, required String text}) =
-      _AnswerEntity;
 }

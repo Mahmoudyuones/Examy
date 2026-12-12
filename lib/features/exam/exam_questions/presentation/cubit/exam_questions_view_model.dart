@@ -6,6 +6,7 @@ import 'package:examy_app/config/base_state/base_state.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/check_answers_request_entity.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_result_entity.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/question_entity.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/entities/submitted_answer_entity.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/usecase/check_answers_usecase.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/usecase/exam_questions_usecase.dart';
 import 'package:examy_app/features/exam/exam_questions/presentation/cubit/exam_questions_state.dart';
@@ -30,15 +31,19 @@ class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {
       case SuccessBaseResponse<List<QuestionEntity>>():
         emit(
           state.copyWith(
-            questionsState: BaseState(isLoading: false, data: response.data),
+            questionsState: state.questionsState.copyWith(
+              data: response.data,
+              isLoading: false,
+              errorMessage: null,
+            ),
           ),
         );
       case ErrorBaseResponse<List<QuestionEntity>>(:final errMessage):
         emit(
           state.copyWith(
-            questionsState: BaseState(
-              isLoading: false,
+            questionsState: state.questionsState.copyWith(
               errorMessage: errMessage,
+              isLoading: false,
             ),
           ),
         );
@@ -99,7 +104,9 @@ class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {
   Future<void> submitExam() async {
     if (state.resultState.isLoading) return;
     _timer?.cancel();
-    emit(state.copyWith(resultState: BaseState(isLoading: true)));
+    emit(
+      state.copyWith(resultState: state.resultState.copyWith(isLoading: true)),
+    );
 
     final request = CheckAnswersRequestEntity(
       answers: state.answers.entries
@@ -119,13 +126,20 @@ class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {
       case SuccessBaseResponse<ExamResultEntity>():
         emit(
           state.copyWith(
-            resultState: BaseState(isLoading: false, data: response.data),
+            resultState: state.resultState.copyWith(
+              data: response.data,
+              isLoading: false,
+              errorMessage: null,
+            ),
           ),
         );
       case ErrorBaseResponse<ExamResultEntity>(:final errMessage):
         emit(
           state.copyWith(
-            resultState: BaseState(isLoading: false, errorMessage: errMessage),
+            resultState: state.resultState.copyWith(
+              errorMessage: errMessage,
+              isLoading: false,
+            ),
           ),
         );
     }

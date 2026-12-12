@@ -1,15 +1,8 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+class ResetPasswordRequest {
+  final String email;
+  final String newPassword;
 
-part 'reset_password_request.freezed.dart';
-part 'reset_password_request.g.dart';
+  const ResetPasswordRequest({required this.email, required this.newPassword});
 
-@freezed
-abstract class ResetPasswordRequest with _$ResetPasswordRequest {
-  const factory ResetPasswordRequest({
-    required String email,
-    required String newPassword,
-  }) = _ResetPasswordRequest;
-
-  factory ResetPasswordRequest.fromJson(Map<String, dynamic> json) =>
-      _$ResetPasswordRequestFromJson(json);
+  Map<String, dynamic> toJson() => {'email': email, 'newPassword': newPassword};
 }

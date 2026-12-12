@@ -1,13 +1,7 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+class ResetCodeRequest {
+  final String resetCode;
 
-part 'reset_code_request.freezed.dart';
-part 'reset_code_request.g.dart';
+  const ResetCodeRequest({required this.resetCode});
 
-@freezed
-abstract class ResetCodeRequest with _$ResetCodeRequest {
-  const factory ResetCodeRequest({required String resetCode}) =
-      _ResetCodeRequest;
-
-  factory ResetCodeRequest.fromJson(Map<String, dynamic> json) =>
-      _$ResetCodeRequestFromJson(json);
+  Map<String, dynamic> toJson() => {'resetCode': resetCode};
 }

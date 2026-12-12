@@ -1,4 +1,5 @@
 import 'package:examy_app/config/base_response/base_response.dart';
+import 'package:examy_app/config/network/safe_api_call.dart';
 import 'package:examy_app/features/exam/exam_questions/data/data_source/check_answers_remote_data_source.dart';
 import 'package:examy_app/features/exam/exam_questions/data/data_source/exam_questions_remote_data_source.dart';
 import 'package:examy_app/features/exam/exam_questions/data/models/check_answers_request_dto.dart';
@@ -24,15 +25,12 @@ class ExamQuestionsRepoImpl implements ExamQuestionsRepo {
   Future<BaseResponse<List<QuestionEntity>>> getExamQuestions(
     String examId,
   ) async {
-    final response = await examQuestionsRemoteDataSource.getExamQuestions(
-      examId,
-    );
-    switch (response) {
-      case SuccessBaseResponse<QuestionsResponseDto>():
-        return SuccessBaseResponse(data: response.data.toDomain());
-      case ErrorBaseResponse<QuestionsResponseDto>():
-        return ErrorBaseResponse.fromErrorMsg(response.errMessage);
-    }
+    return safeCallApi(() async {
+      final response = await examQuestionsRemoteDataSource.getExamQuestions(
+        examId,
+      );
+      return response.toDomain();
+    });
   }
 
   @override

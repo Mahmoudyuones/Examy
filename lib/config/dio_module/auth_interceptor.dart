@@ -1,26 +1,26 @@
 import 'package:dio/dio.dart';
+import 'package:examy_app/config/services/token_service.dart';
 import 'package:injectable/injectable.dart';
 
 @singleton
 class AuthInterceptor extends Interceptor {
-  String? _accessToken =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDJkN2UyMjQ4OGZlNjhjZTlkMWYxNyIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk1ODc1NzkwfQ.F2ZG1E2ErNl1eItK3xg2wxbT07pkbIT6qv0hyyJUp9M";
+  final TokenService _tokenService;
+  String? _accessToken;
+
+  AuthInterceptor(this._tokenService);
 
   void setToken(String token) => _accessToken = token;
-
   void clearToken() => _accessToken = null;
 
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final token = _accessToken;
+  Future<void> onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    final token = _accessToken ?? await _tokenService.getToken();
     if (token != null && token.isNotEmpty) {
       options.headers['token'] = token;
     }
     handler.next(options);
-  }
-
-  @override
-  void onError(DioException err, ErrorInterceptorHandler handler) {
-    handler.next(err);
   }
 }

@@ -1,20 +1,17 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:equatable/equatable.dart';
+import 'package:examy_app/features/exam/exam_questions/domain/entities/submitted_answer_entity.dart';
 
-part 'check_answers_request_entity.freezed.dart';
+class CheckAnswersRequestEntity extends Equatable {
+  const CheckAnswersRequestEntity({
+    required this.answers,
+    required this.time,
+    required this.totalQuestions,
+  });
 
-@freezed
-abstract class CheckAnswersRequestEntity with _$CheckAnswersRequestEntity {
-  const factory CheckAnswersRequestEntity({
-    required List<SubmittedAnswerEntity> answers,
-    required int time,
-    required int totalQuestions,
-  }) = _CheckAnswersEntity;
-}
+  final List<SubmittedAnswerEntity> answers;
+  final int time;
+  final int totalQuestions;
 
-@freezed
-abstract class SubmittedAnswerEntity with _$SubmittedAnswerEntity {
-  const factory SubmittedAnswerEntity({
-    required String questionId,
-    required String selectedAnswer,
-  }) = _SubmittedAnswerEntity;
+  @override
+  List<Object?> get props => [answers, time, totalQuestions];
 }

@@ -1,42 +1,28 @@
+import 'package:examy_app/features/exam/exam_questions/data/models/submitted_answers_request_dto.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/check_answers_request_entity.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'check_answers_request_dto.freezed.dart';
-part 'check_answers_request_dto.g.dart';
+class CheckAnswersRequestDto {
+  final List<SubmittedAnswerDto> answers;
+  final int time;
 
-@freezed
-abstract class CheckAnswersRequestDto with _$CheckAnswersRequestDto {
-  const CheckAnswersRequestDto._();
+  const CheckAnswersRequestDto({required this.answers, required this.time});
 
-  @JsonSerializable(explicitToJson: true)
-  const factory CheckAnswersRequestDto({
-    required List<SubmittedAnswerDto> answers,
-    required int time,
-  }) = _CheckAnswersRequestDto;
+  factory CheckAnswersRequestDto.fromEntity(CheckAnswersRequestEntity entity) {
+    return CheckAnswersRequestDto(
+      answers: entity.answers
+          .map(
+            (a) => SubmittedAnswerDto(
+              questionId: a.questionId,
+              selectedAnswer: a.selectedAnswer,
+            ),
+          )
+          .toList(),
+      time: entity.time,
+    );
+  }
 
-  factory CheckAnswersRequestDto.fromJson(Map<String, dynamic> json) =>
-      _$CheckAnswersRequestDtoFromJson(json);
-  factory CheckAnswersRequestDto.fromEntity(CheckAnswersRequestEntity entity) =>
-      CheckAnswersRequestDto(
-        answers: entity.answers
-            .map(
-              (answer) => SubmittedAnswerDto(
-                questionId: answer.questionId,
-                selectedAnswer: answer.selectedAnswer,
-              ),
-            )
-            .toList(),
-        time: entity.time,
-      );
-}
-
-@freezed
-abstract class SubmittedAnswerDto with _$SubmittedAnswerDto {
-  const factory SubmittedAnswerDto({
-    required String questionId,
-    @JsonKey(name: 'correct') required String selectedAnswer,
-  }) = _SubmittedAnswerDto;
-
-  factory SubmittedAnswerDto.fromJson(Map<String, dynamic> json) =>
-      _$SubmittedAnswerDtoFromJson(json);
+  Map<String, dynamic> toJson() => {
+    'answers': answers.map((a) => a.toJson()).toList(),
+    'time': time,
+  };
 }

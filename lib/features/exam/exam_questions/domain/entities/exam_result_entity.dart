@@ -1,33 +1,63 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:equatable/equatable.dart';
 
-part 'exam_result_entity.freezed.dart';
+class ExamResultEntity extends Equatable {
+  const ExamResultEntity({
+    required this.correct,
+    required this.wrong,
+    required this.percentage,
+    required this.wrongQuestions,
+    required this.correctQuestions,
+  });
 
-@freezed
-abstract class ExamResultEntity with _$ExamResultEntity {
-  const factory ExamResultEntity({
-    required int correct,
-    required int wrong,
-    required double percentage,
-    required List<WrongQuestions> wrongQuestions,
-    required List<CorrectQuestions> correctQuestions,
-  }) = _ExamResultEntity;
+  final int correct;
+  final int wrong;
+  final double percentage;
+  final List<WrongQuestions> wrongQuestions;
+  final List<CorrectQuestions> correctQuestions;
+
+  @override
+  List<Object?> get props => [
+    correct,
+    wrong,
+    percentage,
+    wrongQuestions,
+    correctQuestions,
+  ];
 }
 
-@freezed
-abstract class WrongQuestions with _$WrongQuestions {
-  const factory WrongQuestions({
-    required String questionId,
-    required String questionText,
-    required String inCorrectAnswer,
-    required String correctAnswer,
-  }) = _WrongQuestions;
+class WrongQuestions extends Equatable {
+  const WrongQuestions({
+    required this.questionId,
+    required this.questionText,
+    required this.inCorrectAnswer,
+    required this.correctAnswer,
+  });
+
+  final String questionId;
+  final String questionText;
+  final String inCorrectAnswer;
+  final String correctAnswer;
+
+  @override
+  List<Object?> get props => [
+    questionId,
+    questionText,
+    inCorrectAnswer,
+    correctAnswer,
+  ];
 }
 
-@freezed
-abstract class CorrectQuestions with _$CorrectQuestions {
-  const factory CorrectQuestions({
-    required String questionId,
-    required String questionText,
-    required String correctAnswer,
-  }) = _CorrectQuestions;
+class CorrectQuestions extends Equatable {
+  const CorrectQuestions({
+    required this.questionId,
+    required this.questionText,
+    required this.correctAnswer,
+  });
+
+  final String questionId;
+  final String questionText;
+  final String correctAnswer;
+
+  @override
+  List<Object?> get props => [questionId, questionText, correctAnswer];
 }
