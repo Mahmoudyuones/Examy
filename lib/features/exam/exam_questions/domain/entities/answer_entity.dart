@@ -1,9 +1,11 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:equatable/equatable.dart';
 
-part 'answer_entity.freezed.dart';
+class AnswerEntity extends Equatable {
+  const AnswerEntity({required this.key, required this.text});
 
-@freezed
-abstract class AnswerEntity with _$AnswerEntity {
-  const factory AnswerEntity({required String key, required String text}) =
-      _AnswerEntity;
+  final String key;
+  final String text;
+
+  @override
+  List<Object?> get props => [key, text];
 }

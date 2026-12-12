@@ -4,7 +4,6 @@ import 'package:examy_app/features/exam/exam_questions/data/data_source/check_an
 import 'package:examy_app/features/exam/exam_questions/data/data_source/exam_questions_remote_data_source.dart';
 import 'package:examy_app/features/exam/exam_questions/data/models/check_answers_request_dto.dart';
 import 'package:examy_app/features/exam/exam_questions/data/models/check_answers_response_dto.dart';
-import 'package:examy_app/features/exam/exam_questions/data/models/questions_response_dto.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/check_answers_request_entity.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/exam_result_entity.dart';
 import 'package:examy_app/features/exam/exam_questions/domain/entities/question_entity.dart';

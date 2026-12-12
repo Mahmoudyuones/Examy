@@ -1,14 +1,14 @@
 import 'package:examy_app/features/exam/exam_questions/domain/entities/answer_entity.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
 
-part 'answer_response_dto.freezed.dart';
 part 'answer_response_dto.g.dart';
 
-@freezed
-abstract class AnswerDto with _$AnswerDto {
-  const AnswerDto._();
+@JsonSerializable()
+class AnswerDto {
+  AnswerDto({this.answer, this.key});
 
-  const factory AnswerDto({String? answer, String? key}) = _AnswerDto;
+  final String? answer;
+  final String? key;
 
   factory AnswerDto.fromJson(Map<String, dynamic> json) =>
       _$AnswerDtoFromJson(json);

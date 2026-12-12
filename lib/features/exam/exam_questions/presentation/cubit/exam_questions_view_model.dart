@@ -51,10 +51,10 @@ class ExamQuestionsViewModel extends Cubit<ExamQuestionsState> {
   }
 
   void selectAnswer(String questionId, String answerKey) {
-    final question = state.questions.firstWhere((q) => q.id == questionId);
+    final question = state.questions.firstOrNull;
     final newAnswers = Map<String, Set<String>>.from(state.answers);
 
-    if (question.type == QuestionType.singleChoice) {
+    if (question?.type == QuestionType.singleChoice) {
       newAnswers[questionId] = {answerKey};
     } else {
       final current = Set<String>.from(newAnswers[questionId] ?? {});

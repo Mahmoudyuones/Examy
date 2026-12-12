@@ -2,22 +2,29 @@ import 'package:examy_app/features/exam/exam_questions/data/models/answer_respon
 import 'package:examy_app/features/exam/exam_questions/domain/entities/question_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'question_response_dto.freezed.dart';
-part 'question_response_dto.g.dart';
+class QuestionDto {
+  const QuestionDto({
+    @JsonKey(name: '_id') required this.id,
+    required this.question,
+    required this.type,
+    required this.answers,
+  });
 
-@freezed
-abstract class QuestionDto with _$QuestionDto {
-  const QuestionDto._();
+  final String id;
+  final String question;
+  final String type;
+  final List<AnswerDto>? answers;
 
-  const factory QuestionDto({
-    @JsonKey(name: '_id') String? id,
-    String? question,
-    String? type,
-    List<AnswerDto>? answers,
-  }) = _QuestionDto;
-
-  factory QuestionDto.fromJson(Map<String, dynamic> json) =>
-      _$QuestionDtoFromJson(json);
+  factory QuestionDto.fromJson(Map<String, dynamic> json) {
+    return QuestionDto(
+      id: json['_id'] as String,
+      question: json['question'] as String,
+      type: json['type'] as String,
+      answers: (json['answers'] as List<dynamic>?)
+          ?.map((a) => AnswerDto.fromJson(a as Map<String, dynamic>))
+          .toList(),
+    );
+  }
 
   QuestionEntity toDomain() => QuestionEntity(
     id: id ?? '',
