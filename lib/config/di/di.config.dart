@@ -11,11 +11,12 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:dio/dio.dart' as _i361;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
 import '../../features/auth/forget_password/api/api_client/api_client.dart'
-    as _i558;
+    as _i559;
 import '../../features/auth/forget_password/api/data_source/forget_password_remote_data_source_impl.dart'
     as _i159;
 import '../../features/auth/forget_password/data/data_source/forget_password_remote_data_source.dart'
@@ -36,10 +37,36 @@ import '../../features/auth/forget_password/presentation/cubit/reset_code_cubit/
     as _i425;
 import '../../features/auth/forget_password/presentation/cubit/reset_password_cubit/reset_password_view_model.dart'
     as _i619;
+import '../../features/auth/sign_in/api/api_client/sign_in_api_client.dart'
+    as _i37;
+import '../../features/auth/sign_in/api/data_source/sign_in_remote_data_source_impl.dart'
+    as _i65;
+import '../../features/auth/sign_in/data/data_source/sign_in_remote_data_source.dart'
+    as _i820;
+import '../../features/auth/sign_in/data/repo/sign_in_repo_impl.dart' as _i218;
+import '../../features/auth/sign_in/domain/repo/sign_in_repo.dart' as _i305;
+import '../../features/auth/sign_in/domain/usecase/sign_in_usecase.dart'
+    as _i461;
+import '../../features/auth/sign_in/presentation/cubit/sign_in_cubit/sign_in_view_model.dart'
+    as _i1022;
+import '../../features/auth/sign_up/api/api_client/sign_up_api_client.dart'
+    as _i429;
+import '../../features/auth/sign_up/api/data_source/sign_up_remote_data_source_impl.dart'
+    as _i766;
+import '../../features/auth/sign_up/data/data_source/sign_up_remote_data_source.dart'
+    as _i28;
+import '../../features/auth/sign_up/data/repo/sign_up_repo_impl.dart' as _i150;
+import '../../features/auth/sign_up/domain/repo/sign_up_repo.dart' as _i871;
+import '../../features/auth/sign_up/domain/usecase/sign_up_usecase.dart'
+    as _i775;
+import '../../features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_view_model.dart'
+    as _i360;
 import '../dio_module/auth_interceptor.dart' as _i815;
 import '../dio_module/dio_module.dart' as _i773;
 import '../dio_module/logger_interceptor.dart' as _i754;
 import '../services/session_manager.dart' as _i118;
+import '../services/storage_module.dart' as _i112;
+import '../services/token_service.dart' as _i227;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -48,6 +75,7 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final storageModule = _$StorageModule();
     final dioModule = _$DioModule();
     gh.singleton<_i815.AuthInterceptor>(() => _i815.AuthInterceptor());
     gh.singleton<_i754.LoggerInterceptor>(() => _i754.LoggerInterceptor());
@@ -55,18 +83,33 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i118.SessionManager(),
       dispose: (i) => i.dispose(),
     );
+    gh.singleton<_i558.FlutterSecureStorage>(() => storageModule.secureStorage);
+    gh.singleton<_i227.TokenService>(
+      () => _i227.TokenService(gh<_i558.FlutterSecureStorage>()),
+    );
     gh.singleton<_i361.Dio>(
       () => dioModule.dio(
         gh<_i815.AuthInterceptor>(),
         gh<_i754.LoggerInterceptor>(),
       ),
     );
-    gh.lazySingleton<_i558.ForgetPasswordClient>(
-      () => _i558.ForgetPasswordClient(gh<_i361.Dio>()),
+    gh.lazySingleton<_i559.ForgetPasswordClient>(
+      () => _i559.ForgetPasswordClient(gh<_i361.Dio>()),
+    );
+    gh.factory<_i37.SignInApiClient>(
+      () => _i37.SignInApiClient(gh<_i361.Dio>()),
+    );
+    gh.factory<_i429.SignUpApiClient>(
+      () => _i429.SignUpApiClient(gh<_i361.Dio>()),
+    );
+    gh.factory<_i28.SignUpRemoteDataSource>(
+      () => _i766.SignUpRemoteDataSourceImpl(
+        signUpApiClient: gh<_i429.SignUpApiClient>(),
+      ),
     );
     gh.lazySingleton<_i951.ForgetPasswordRemoteDataSource>(
       () => _i159.ForgetPasswordRemoteDataSourceImpl(
-        forgetPasswordClient: gh<_i558.ForgetPasswordClient>(),
+        forgetPasswordClient: gh<_i559.ForgetPasswordClient>(),
       ),
     );
     gh.lazySingleton<_i484.ForgetPasswordRepo>(
@@ -76,6 +119,28 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i383.ResetPasswordUsecase>(
       () => _i383.ResetPasswordUsecase(gh<_i484.ForgetPasswordRepo>()),
+    );
+    gh.factory<_i820.SignInRemoteDataSource>(
+      () => _i65.SignInRemoteDataSourceImpl(
+        signInApiClient: gh<_i37.SignInApiClient>(),
+      ),
+    );
+    gh.factory<_i871.SignUpRepo>(
+      () => _i150.SignUpRepoImpl(
+        remoteDataSource: gh<_i28.SignUpRemoteDataSource>(),
+        tokenService: gh<_i227.TokenService>(),
+        authInterceptor: gh<_i815.AuthInterceptor>(),
+      ),
+    );
+    gh.factory<_i305.SignInRepo>(
+      () => _i218.SignInRepoImpl(
+        remoteDataSource: gh<_i820.SignInRemoteDataSource>(),
+        tokenService: gh<_i227.TokenService>(),
+        authInterceptor: gh<_i815.AuthInterceptor>(),
+      ),
+    );
+    gh.factory<_i461.SignInUsecase>(
+      () => _i461.SignInUsecase(signInRepo: gh<_i305.SignInRepo>()),
     );
     gh.factory<_i467.ResetCodeUsecase>(
       () =>
@@ -97,13 +162,24 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i930.ForgetPasswordUsecase>(),
       ),
     );
+    gh.factory<_i775.SignUpUsecase>(
+      () => _i775.SignUpUsecase(signUpRepo: gh<_i871.SignUpRepo>()),
+    );
+    gh.factory<_i1022.SignInViewModel>(
+      () => _i1022.SignInViewModel(signInUsecase: gh<_i461.SignInUsecase>()),
+    );
     gh.factory<_i902.ForgetPasswordViewModel>(
       () => _i902.ForgetPasswordViewModel(
         forgetPasswordUsecase: gh<_i930.ForgetPasswordUsecase>(),
       ),
     );
+    gh.factory<_i360.SignUpViewModel>(
+      () => _i360.SignUpViewModel(signUpUsecase: gh<_i775.SignUpUsecase>()),
+    );
     return this;
   }
 }
+
+class _$StorageModule extends _i112.StorageModule {}
 
 class _$DioModule extends _i773.DioModule {}

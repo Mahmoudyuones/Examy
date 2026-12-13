@@ -4,12 +4,16 @@ import 'package:examy_app/features/auth/forget_password/presentation/cubit/forge
 import 'package:examy_app/features/auth/forget_password/presentation/screens/forget_password_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_code_screen.dart';
 import 'package:examy_app/features/auth/forget_password/presentation/screens/reset_password_screen.dart';
+import 'package:examy_app/features/auth/sign_in/presentation/cubit/sign_in_cubit/sign_in_view_model.dart';
+import 'package:examy_app/features/auth/sign_in/presentation/screens/sign_in_screen.dart';
+import 'package:examy_app/features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_view_model.dart';
+import 'package:examy_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: AppRoutes.forgetPassword,
+  initialLocation: AppRoutes.signIn,
   debugLogDiagnostics: true,
   routes: [
     // GoRoute(
@@ -23,6 +27,22 @@ final GoRouter appRouter = GoRouter(
     //   builder: (context, state) => const HomeScreen(),
     // ),
 
+    GoRoute(
+      path: AppRoutes.signIn,
+      name: 'signIn',
+      builder: (context, state) => BlocProvider(
+        create: (context) => getIt<SignInViewModel>(),
+        child: const SignInScreen(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.signUp,
+      name: 'signUp',
+      builder: (context, state) => BlocProvider(
+        create: (context) => getIt<SignUpViewModel>(),
+        child: const SignUpScreen(),
+      ),
+    ),
     GoRoute(
       path: AppRoutes.forgetPassword,
       name: 'forgetPassword',
