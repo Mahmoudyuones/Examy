@@ -68,3 +68,4 @@ local.properties
 # Release builds
 *.apk
 *.aab
+linux/flutter/ephemeral/

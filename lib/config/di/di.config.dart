@@ -57,6 +57,30 @@ import '../../features/exam/exam_questions/domain/usecase/exam_questions_usecase
     as _i476;
 import '../../features/exam/exam_questions/presentation/cubit/exam_questions_view_model.dart'
     as _i334;
+import '../../features/auth/sign_in/api/api_client/sign_in_api_client.dart'
+    as _i37;
+import '../../features/auth/sign_in/api/data_source/sign_in_remote_data_source_impl.dart'
+    as _i65;
+import '../../features/auth/sign_in/data/data_source/sign_in_remote_data_source.dart'
+    as _i820;
+import '../../features/auth/sign_in/data/repo/sign_in_repo_impl.dart' as _i218;
+import '../../features/auth/sign_in/domain/repo/sign_in_repo.dart' as _i305;
+import '../../features/auth/sign_in/domain/usecase/sign_in_usecase.dart'
+    as _i461;
+import '../../features/auth/sign_in/presentation/cubit/sign_in_cubit/sign_in_view_model.dart'
+    as _i1022;
+import '../../features/auth/sign_up/api/api_client/sign_up_api_client.dart'
+    as _i429;
+import '../../features/auth/sign_up/api/data_source/sign_up_remote_data_source_impl.dart'
+    as _i766;
+import '../../features/auth/sign_up/data/data_source/sign_up_remote_data_source.dart'
+    as _i28;
+import '../../features/auth/sign_up/data/repo/sign_up_repo_impl.dart' as _i150;
+import '../../features/auth/sign_up/domain/repo/sign_up_repo.dart' as _i871;
+import '../../features/auth/sign_up/domain/usecase/sign_up_usecase.dart'
+    as _i775;
+import '../../features/auth/sign_up/presentation/cubit/sign_up_cubit/sign_up_view_model.dart'
+    as _i360;
 import '../dio_module/auth_interceptor.dart' as _i815;
 import '../dio_module/dio_module.dart' as _i773;
 import '../dio_module/logger_interceptor.dart' as _i754;
@@ -100,6 +124,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i475.CheckAnswersRemoteDataSource>(
       () => _i261.CheckAnswersRemoteDataSourceImpl(
         examQuestionsApiClient: gh<_i891.ExamQuestionsApiClient>(),
+    gh.factory<_i37.SignInApiClient>(
+      () => _i37.SignInApiClient(gh<_i361.Dio>()),
+    );
+    gh.factory<_i429.SignUpApiClient>(
+      () => _i429.SignUpApiClient(gh<_i361.Dio>()),
+    );
+    gh.factory<_i28.SignUpRemoteDataSource>(
+      () => _i766.SignUpRemoteDataSourceImpl(
+        signUpApiClient: gh<_i429.SignUpApiClient>(),
       ),
     );
     gh.lazySingleton<_i951.ForgetPasswordRemoteDataSource>(
@@ -119,6 +152,28 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i14.ExamQuestionsRemoteDataSourceImpl(
         gh<_i891.ExamQuestionsApiClient>(),
       ),
+    );
+    gh.factory<_i820.SignInRemoteDataSource>(
+      () => _i65.SignInRemoteDataSourceImpl(
+        signInApiClient: gh<_i37.SignInApiClient>(),
+      ),
+    );
+    gh.factory<_i871.SignUpRepo>(
+      () => _i150.SignUpRepoImpl(
+        remoteDataSource: gh<_i28.SignUpRemoteDataSource>(),
+        tokenService: gh<_i227.TokenService>(),
+        authInterceptor: gh<_i815.AuthInterceptor>(),
+      ),
+    );
+    gh.factory<_i305.SignInRepo>(
+      () => _i218.SignInRepoImpl(
+        remoteDataSource: gh<_i820.SignInRemoteDataSource>(),
+        tokenService: gh<_i227.TokenService>(),
+        authInterceptor: gh<_i815.AuthInterceptor>(),
+      ),
+    );
+    gh.factory<_i461.SignInUsecase>(
+      () => _i461.SignInUsecase(signInRepo: gh<_i305.SignInRepo>()),
     );
     gh.factory<_i467.ResetCodeUsecase>(
       () =>
@@ -146,6 +201,11 @@ extension GetItInjectableX on _i174.GetIt {
             gh<_i309.ExamQuestionsRemoteDataSource>(),
         checkAnswersRemoteDataSource: gh<_i475.CheckAnswersRemoteDataSource>(),
       ),
+    gh.factory<_i775.SignUpUsecase>(
+      () => _i775.SignUpUsecase(signUpRepo: gh<_i871.SignUpRepo>()),
+    );
+    gh.factory<_i1022.SignInViewModel>(
+      () => _i1022.SignInViewModel(signInUsecase: gh<_i461.SignInUsecase>()),
     );
     gh.factory<_i902.ForgetPasswordViewModel>(
       () => _i902.ForgetPasswordViewModel(
@@ -163,6 +223,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i476.ExamQuestionsUsecase>(),
         gh<_i533.CheckAnswersUsecase>(),
       ),
+    gh.factory<_i360.SignUpViewModel>(
+      () => _i360.SignUpViewModel(signUpUsecase: gh<_i775.SignUpUsecase>()),
     );
     return this;
   }
