@@ -4,13 +4,24 @@ class BaseState<T> extends Equatable {
   final bool isLoading;
   final String? errorMessage;
   final T? data;
+  final bool clearError;
 
-  const BaseState({this.isLoading = false, this.errorMessage, this.data});
+  const BaseState({
+    this.isLoading = false,
+    this.errorMessage,
+    this.data,
+    this.clearError = false,
+  });
 
-  BaseState<T> copyWith({bool? isLoading, String? errorMessage, T? data}) {
+  BaseState<T> copyWith({
+    bool? isLoading,
+    String? errorMessage,
+    T? data,
+    bool clearError = false,
+  }) {
     return BaseState<T>(
       isLoading: isLoading ?? this.isLoading,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       data: data ?? this.data,
     );
   }
