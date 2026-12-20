@@ -126,12 +126,9 @@ class _SignInScreenState extends State<SignInScreen> {
                     final s = state.signInState;
                     if (s.data != null) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(AppStrings.loginSuccess),
-                        ),
+                        const SnackBar(content: Text(AppStrings.loginSuccess)),
                       );
-                      // TODO: navigate to the home route once it lands in
-                      // this branch.
+                      context.go(AppRoutes.home, extra: s.data);
                     } else if (s.errorMessage != null) {
                       ScaffoldMessenger.of(
                         context,
