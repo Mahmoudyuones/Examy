@@ -22,6 +22,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
 
+  bool _isPasswordVisible = false;
+
   @override
   void dispose() {
     _passwordController.dispose();
@@ -57,9 +59,21 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 ),
                 TextFormField(
                   controller: _passwordController,
-                  obscureText: true,
+                  obscureText: !_isPasswordVisible,
                   validator: Validators.password,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _isPasswordVisible
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _isPasswordVisible = !_isPasswordVisible;
+                        });
+                      },
+                    ),
                     labelText: AppStrings.newPassword,
                     hintText: AppStrings.enterYourPassword,
                   ),
@@ -67,11 +81,23 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 Gap(24.h),
                 TextFormField(
                   controller: _confirmController,
-                  obscureText: true,
+                  obscureText: !_isPasswordVisible,
                   validator: (v) => v == _passwordController.text
                       ? null
                       : AppStrings.passwordsDontMatch,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _isPasswordVisible
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _isPasswordVisible = !_isPasswordVisible;
+                        });
+                      },
+                    ),
                     labelText: AppStrings.confirmPassword,
                     hintText: AppStrings.confirmPassword,
                   ),

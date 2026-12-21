@@ -33,4 +33,75 @@ class AppStrings {
   static const String codeSent = 'Code sent';
   static const String resendCode = 'Resend code';
   static const String verifyCode = 'Verify code';
+  static const String back = 'Back';
+  static const String next = 'Next';
+  static const String selectAnswer = 'Select answer';
+  static const String question = 'Question';
+  static const String selectTheCorrectlyPunctuatedSentence =
+      'Select the correctly punctuated sentence.';
+  static const String answer1 = 'Answer 1';
+  static const String answer2 = 'Answer 2';
+  static const String answer3 = 'Answer 3';
+  static const String answer4 = 'Answer 4';
+  static const String exam = 'Exam';
+  static const String examQuestions = 'Exam Questions';
+  static const String examDuration = 'Exam Duration';
+  static const String examQuestionsCount = 'Exam Questions Count';
+  static const String examQuestionsCountText = 'Questions';
+  static const String examDurationText = 'Minutes';
+  static const String submit = 'Submit';
+
+  // Sign in / Sign up
+  static const String login = 'Login';
+  static const String loginSubtitle =
+      'Please enter your email and password to continue';
+  static const String loginSuccess = 'Logged in successfully';
+  static const String signIn = 'Sign in';
+  static const String signUp = 'Sign up';
+  static const String signUpSubtitle =
+      'Please enter your details to create a new account';
+  static const String signUpSuccess = 'Account created successfully';
+  static const String username = 'Username';
+  static const String firstName = 'First name';
+  static const String lastName = 'Last name';
+  static const String phoneNumber = 'Phone number';
+  static const String enterYourUsername = 'Enter your username';
+  static const String enterYourFirstName = 'Enter your first name';
+  static const String enterYourLastName = 'Enter your last name';
+  static const String enterYourPhoneNumber = 'Enter your phone number';
+  static const String rememberMe = 'Remember me';
+  static const String dontHaveAccount = "Don't have an account?";
+  static const String alreadyHaveAccount = 'Already have an account?';
+  static const String profile = 'Profile';
+  static const String phone = 'Phone number';
+  static const String editProfileSuccess = 'Profile updated successfully';
+  static const String noProfileChanges = 'There are no changes to save';
+  static const String completeProfileData = 'Please complete all profile fields';
+  static const String failedToUpdateProfile = 'Failed to update profile';
+  static const String changePassword = 'Change password';
+  static const String change = 'Change';
+  static const String currentPassword = 'Current password';
+  static const String passwordChanged = 'Password updated successfully';
+  static const String passwordMismatch = "Passwords don't match";
+  static const String failedToChangePassword = 'Failed to update password';
+  static const String profileUnavailable = 'Profile information is unavailable';
+  static const String save = 'Save';
+  static const String usernameLabel = username;
+  static const String firstNameLabel = firstName;
+  static const String lastNameLabel = lastName;
+  static const String emailLabel = email;
+  static const String passwordLabel = password;
+  static const String phoneNumberLabel = phoneNumber;
+  static const String update = 'Update';
+  static const String noProfileChangesMessage = noProfileChanges;
+  static const String invalidFormMessage = 'Please correct the highlighted fields.';
+  static const String profileUpdateSuccessMessage = editProfileSuccess;
+  static const String loading = 'Loading...';
+  static const String currentPasswordHint = 'Enter your current password';
+  static const String currentPasswordLabel = currentPassword;
+  static const String newPasswordHint = 'Enter your new password';
+  static const String newPasswordLabel = newPassword;
+  static const String confirmNewPasswordHint = 'Confirm your new password';
+  static const String confirmNewPasswordLabel = confirmPassword;
+  static const String passwordChangeSuccessMessage = passwordChanged;
 }
